@@ -27,7 +27,7 @@ function App() {
 
   return (
     <div className="container">
-      <Nav />
+      <Nav casting={casting} onChoice={(info) => { setMemberInfo(info) }} />
       <img src="images/group.svg" alt="alt text" width='640px' />
       <h1>Some H1 text goes here, just for testing purpose. So <i style={{ color: "SteelBlue", fontSize: "2rem" }}>{name}</i>, constanta aia de mai sus apare aici </h1>
       <p>OK, a paragraph goes here which holds some text and that's pretty much it!</p>
@@ -51,6 +51,7 @@ function App() {
         <Modals
           member={memberInfo}
           handleClose={() => { setMemberInfo(null) }}
+          handleChange={(info) => { setMemberInfo(casting[info]) }}
         />
       }
       <Cast casting={casting} onChoice={(info) => { setMemberInfo(info) }} />
